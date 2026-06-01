@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pablo Dev – Sites & Landing Pages</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--black:#0a0a0a;--white:#f5f2ec;--accent:#c8f057;--border:rgba(255,255,255,0.08);--card:#111}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--black);color:var(--white);font-family:'DM Sans',sans-serif;overflow-x:hidden}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:1.1rem 2.5rem;background:rgba(10,10,10,.9);backdrop-filter:blur(14px);border-bottom:.5px solid var(--border)}
+.logo{font-family:'Syne',sans-serif;font-weight:800;font-size:1.1rem;color:var(--accent);text-decoration:none}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{color:rgba(245,242,236,.5);text-decoration:none;font-size:.82rem;letter-spacing:.06em;text-transform:uppercase;transition:color .2s}
+.nav-links a:hover{color:var(--accent)}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:4px}
+.hamburger span{display:block;width:22px;height:1.5px;background:var(--white)}
+.mob{display:none;position:fixed;inset:0;z-index:99;background:var(--black);flex-direction:column;align-items:center;justify-content:center;gap:2rem}
+.mob.open{display:flex}
+.mob a{font-family:'Syne',sans-serif;font-size:2rem;font-weight:700;color:var(--white);text-decoration:none}
+.mob a:hover{color:var(--accent)}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;padding:2rem 2.5rem 5rem;position:relative;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 70% 40%,#1a2b0a,transparent 60%),radial-gradient(ellipse 60% 50% at 20% 80%,#0a1a2b,transparent 60%);pointer-events:none}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.02) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.02) 1px,transparent 1px);background-size:60px 60px;pointer-events:none}
+.hero-label{font-size:.76rem;letter-spacing:.15em;text-transform:uppercase;color:var(--accent);margin-bottom:1.5rem;position:relative}
+.hero-label::before{content:'';display:inline-block;width:2rem;height:1px;background:var(--accent);vertical-align:middle;margin-right:.75rem}
+.hero-title{font-family:'Syne',sans-serif;font-size:clamp(3rem,8vw,7rem);font-weight:800;line-height:.95;letter-spacing:-.03em;max-width:900px}
+.hero-title em{font-style:normal;color:transparent;-webkit-text-stroke:1.5px var(--accent)}
+.hero-bottom{display:flex;align-items:flex-end;justify-content:space-between;margin-top:3rem;flex-wrap:wrap;gap:2rem}
+.hero-desc{max-width:420px;color:rgba(245,242,236,.5);line-height:1.75}
+.hero-ctas{display:flex;gap:1rem;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.85rem 1.75rem;border-radius:3px;font-size:.88rem;font-weight:500;text-decoration:none;cursor:pointer;transition:all .2s;font-family:'DM Sans',sans-serif;border:none}
+.btn-p{background:var(--accent);color:var(--black)}.btn-p:hover{background:#d6f56a;transform:translateY(-2px)}
+.btn-o{background:transparent;color:var(--white);border:.5px solid rgba(255,255,255,.3)}.btn-o:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px)}
+
+/* SECTIONS */
+section{padding:5.5rem 2.5rem}
+.sl{font-size:.73rem;letter-spacing:.15em;text-transform:uppercase;color:var(--accent);font-weight:500;margin-bottom:.75rem}
+.st{font-family:'Syne',sans-serif;font-size:clamp(1.9rem,4vw,3.2rem);font-weight:700;line-height:1.1;letter-spacing:-.02em;max-width:700px}
+
+/* SERVICES */
+.srv-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.5px;margin-top:3.5rem;border:1.5px solid rgba(255,255,255,.05)}
+.srv-card{background:var(--card);padding:2.25rem;border:.5px solid rgba(255,255,255,.05);transition:background .3s}
+.srv-card:hover{background:#161616}
+.srv-icon{width:46px;height:46px;border:.5px solid rgba(200,240,87,.3);border-radius:4px;display:flex;align-items:center;justify-content:center;margin-bottom:1.25rem;font-size:1.3rem}
+.srv-card h3{font-family:'Syne',sans-serif;font-size:1rem;font-weight:700;margin-bottom:.6rem}
+.srv-card p{color:rgba(245,242,236,.4);font-size:.85rem;line-height:1.7}
+.srv-tag{display:inline-block;margin-top:1rem;font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);border:.5px solid rgba(200,240,87,.3);padding:.28rem .6rem;border-radius:2px}
+
+/* STACK */
+.stack{background:#0d0d0d}
+.track-wrap{margin-top:2rem;overflow:hidden}
+.track{display:flex;gap:1.25rem;animation:marquee 18s linear infinite;white-space:nowrap}
+.track2{animation-direction:reverse;animation-duration:22s}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.pill{display:inline-flex;align-items:center;gap:.4rem;padding:.55rem 1.1rem;border:.5px solid rgba(255,255,255,.1);border-radius:100px;font-size:.82rem;color:rgba(245,242,236,.65);background:var(--card);flex-shrink:0}
+
+/* PROJECTS */
+.proj-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1.75rem;margin-top:2.5rem}
+.proj-card{background:#0e0e0e;border:.5px solid rgba(255,255,255,.07);border-radius:8px;overflow:hidden;transition:transform .3s,box-shadow .3s}
+.proj-card:hover{transform:translateY(-4px);box-shadow:0 18px 50px rgba(0,0,0,.5)}
+.browser{background:#1c1c1c}
+.browser-bar{display:flex;align-items:center;gap:5px;padding:7px 11px;border-bottom:.5px solid rgba(255,255,255,.06)}
+.dot{width:8px;height:8px;border-radius:50%}
+.url{flex:1;background:#111;border-radius:3px;padding:2px 8px;font-size:.68rem;color:rgba(255,255,255,.28);font-family:monospace;margin:0 6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.frame-wrap{position:relative;height:300px;overflow:hidden}
+.frame-wrap iframe{width:200%;height:200%;border:none;transform:scale(.5);transform-origin:top left;pointer-events:none}
+.frame-overlay{position:absolute;inset:0;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.open-label{background:rgba(0,0,0,.7);backdrop-filter:blur(8px);border:.5px solid rgba(200,240,87,.45);color:var(--accent);padding:.6rem 1.2rem;border-radius:4px;font-size:.82rem;font-weight:600;opacity:0;transition:opacity .2s;pointer-events:none}
+.frame-wrap:hover .open-label{opacity:1}
+.proj-info{padding:1.4rem 1.6rem 1.6rem}
+.proj-cat{font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:.35rem}
+.proj-card h3{font-family:'Syne',sans-serif;font-size:1rem;font-weight:700;margin-bottom:.35rem}
+.proj-card p{color:rgba(245,242,236,.38);font-size:.82rem;line-height:1.6}
+.tags{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.85rem}
+.tag{font-size:.66rem;padding:.2rem .45rem;border:.5px solid rgba(255,255,255,.1);border-radius:2px;color:rgba(245,242,236,.4)}
+.proj-footer{display:flex;align-items:center;justify-content:space-between;margin-top:.9rem;padding-top:.9rem;border-top:.5px solid rgba(255,255,255,.06)}
+.open-btn{display:inline-flex;align-items:center;gap:.35rem;font-size:.76rem;color:var(--accent);background:none;border:.5px solid rgba(200,240,87,.3);padding:.38rem .85rem;border-radius:3px;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .2s}
+.open-btn:hover{background:rgba(200,240,87,.08)}
+
+/* MODAL */
+.modal{position:fixed;inset:0;z-index:999;background:rgba(0,0,0,.95);display:none;flex-direction:column}
+.modal.open{display:flex}
+.modal-bar{display:flex;align-items:center;gap:7px;padding:9px 14px;background:#1c1c1c;border-bottom:.5px solid rgba(255,255,255,.07);flex-shrink:0}
+.modal-url{flex:1;background:#111;border-radius:3px;padding:4px 12px;font-size:.78rem;color:rgba(255,255,255,.38);font-family:monospace}
+.modal-close{background:none;border:none;color:rgba(255,255,255,.55);font-size:1.4rem;cursor:pointer;padding:.15rem .55rem;line-height:1;transition:color .2s}
+.modal-close:hover{color:var(--accent)}
+.modal-frame{width:100%;flex:1;border:none;background:#fff}
+
+/* ABOUT */
+.about{background:#0d0d0d;display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
+.about-img{position:relative;aspect-ratio:3/4;max-height:480px;background:linear-gradient(145deg,#141414,#1e1e1e);border:.5px solid rgba(255,255,255,.06);display:flex;align-items:center;justify-content:center;font-size:4.5rem;overflow:hidden}
+.about-img::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 60% 30%,rgba(200,240,87,.07),transparent 60%)}
+.about-wrap{position:relative}
+.about-badge{position:absolute;bottom:-1rem;right:-1rem;background:var(--accent);color:var(--black);padding:.9rem 1.1rem;font-family:'Syne',sans-serif;font-weight:800;font-size:1.4rem;line-height:1.1;min-width:90px;text-align:center}
+.about-badge small{display:block;font-size:.6rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase}
+.about-text p{color:rgba(245,242,236,.5);margin-bottom:1.1rem;line-height:1.8;font-size:.95rem}
+.about-stats{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;margin:2rem 0}
+.a-stat{padding:1.1rem;border:.5px solid rgba(255,255,255,.08);border-radius:4px}
+.a-stat strong{display:block;font-family:'Syne',sans-serif;font-size:1.9rem;font-weight:800;color:var(--accent);line-height:1.1;margin-bottom:.2rem}
+.a-stat span{font-size:.78rem;color:rgba(245,242,236,.38)}
+
+/* PROCESS */
+.proc-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));margin-top:3.5rem;border-top:.5px solid rgba(255,255,255,.06)}
+.proc-step{padding:2.25rem 1.75rem;border-right:.5px solid rgba(255,255,255,.06);border-bottom:.5px solid rgba(255,255,255,.06)}
+.proc-step:last-child{border-right:none}
+.step-n{font-family:'Syne',sans-serif;font-size:.7rem;letter-spacing:.1em;color:rgba(200,240,87,.38);margin-bottom:1rem;font-weight:600}
+.proc-step h3{font-family:'Syne',sans-serif;font-size:.95rem;font-weight:700;margin-bottom:.55rem}
+.proc-step p{color:rgba(245,242,236,.38);font-size:.82rem;line-height:1.65}
+
+/* CTA BAND */
+.cta-band{background:var(--accent);padding:4.5rem 2.5rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:2rem}
+.cta-band h2{font-family:'Syne',sans-serif;font-size:clamp(1.9rem,4vw,3rem);font-weight:800;color:var(--black);line-height:1.1;letter-spacing:-.03em;max-width:520px}
+.btn-dark{background:var(--black);color:var(--accent);padding:1rem 2rem;font-size:.9rem;display:inline-flex;align-items:center;gap:.5rem;border-radius:3px;text-decoration:none;font-family:'DM Sans',sans-serif;font-weight:500;transition:all .2s}
+.btn-dark:hover{background:#1a1a1a;transform:translateY(-2px)}
+
+/* CONTACT */
+.contact{background:#0d0d0d}
+.contact-inner{display:grid;grid-template-columns:1fr 1fr;gap:5rem;max-width:1100px}
+.contact-inner h2{font-family:'Syne',sans-serif;font-size:1.9rem;font-weight:700;margin-bottom:.9rem;letter-spacing:-.02em}
+.contact-inner>div>p{color:rgba(245,242,236,.42);line-height:1.75;margin-bottom:1.75rem}
+.c-links{display:flex;flex-direction:column;gap:.65rem}
+.c-link{display:flex;align-items:center;gap:.65rem;color:rgba(245,242,236,.5);text-decoration:none;font-size:.88rem;transition:color .2s}
+.c-link:hover{color:var(--accent)}
+.c-icon{width:34px;height:34px;border:.5px solid rgba(255,255,255,.1);border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:.95rem;flex-shrink:0;transition:border-color .2s}
+.c-link:hover .c-icon{border-color:var(--accent)}
+.c-form{display:flex;flex-direction:column;gap:.9rem}
+.f-field{display:flex;flex-direction:column;gap:.35rem}
+.f-field label{font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:rgba(245,242,236,.3)}
+.f-field input,.f-field textarea,.f-field select{background:rgba(255,255,255,.03);border:.5px solid rgba(255,255,255,.1);border-radius:3px;padding:.8rem .95rem;color:var(--white);font-family:'DM Sans',sans-serif;font-size:.88rem;outline:none;transition:border-color .2s}
+.f-field input:focus,.f-field textarea:focus,.f-field select:focus{border-color:rgba(200,240,87,.5)}
+.f-field textarea{resize:vertical;min-height:110px}
+.f-field select{appearance:none;cursor:pointer}
+.f-field select option{background:#111}
+
+/* FOOTER */
+footer{background:var(--black);border-top:.5px solid rgba(255,255,255,.06);padding:1.75rem 2.5rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+footer p{font-size:.78rem;color:rgba(245,242,236,.22)}
+
+/* MISC */
+.fade-up{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+.fade-up.visible{opacity:1;transform:translateY(0)}
+.wa{position:fixed;bottom:2rem;right:2rem;width:54px;height:54px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.5rem;text-decoration:none;z-index:200;box-shadow:0 4px 18px rgba(37,211,102,.4);transition:transform .2s}
+.wa:hover{transform:scale(1.1)}
+
+/* RESPONSIVE */
+@media(max-width:900px){nav{padding:1rem 1.5rem}.nav-links{display:none}.hamburger{display:flex}section{padding:4rem 1.5rem}.hero{padding:1.5rem 1.5rem 4rem}.hero-title{font-size:clamp(2.5rem,11vw,4.5rem)}.about{grid-template-columns:1fr;gap:2.5rem;padding:4rem 1.5rem}.contact-inner{grid-template-columns:1fr;gap:3rem}.proc-steps{grid-template-columns:1fr 1fr}.cta-band{padding:3rem 1.5rem}.proj-grid{grid-template-columns:1fr}}
+@media(max-width:560px){.proc-steps{grid-template-columns:1fr}.proc-step{border-right:none}.about-stats{grid-template-columns:1fr 1fr}.srv-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="logo">⟨pablo/⟩</a>
+  <ul class="nav-links">
+    <li><a href="#servicos">Serviços</a></li>
+    <li><a href="#projetos">Projetos</a></li>
+    <li><a href="#sobre">Sobre</a></li>
+    <li><a href="#contato">Contato</a></li>
+  </ul>
+  <button class="hamburger" id="ham" aria-label="Menu"><span></span><span></span><span></span></button>
+</nav>
+
+<div class="mob" id="mob">
+  <a href="#servicos" class="mob-link">Serviços</a>
+  <a href="#projetos" class="mob-link">Projetos</a>
+  <a href="#sobre" class="mob-link">Sobre</a>
+  <a href="#contato" class="mob-link">Contato</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-bg"></div><div class="hero-grid"></div>
+  <p class="hero-label fade-up">Desenvolvedor Web · Sites & Landing Pages</p>
+  <h1 class="hero-title fade-up" style="transition-delay:.1s">Sites que<br><em>convertem</em><br>de verdade.</h1>
+  <div class="hero-bottom fade-up" style="transition-delay:.2s">
+    <p class="hero-desc">Crio sites institucionais e landing pages responsivos, com integração WhatsApp, formulários e ferramentas de marketing — focado em resultado.</p>
+    <div class="hero-ctas">
+      <a href="#projetos" class="btn btn-p">Ver projetos →</a>
+      <a href="#contato" class="btn btn-o">Falar comigo</a>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="servicos" style="background:var(--black)">
+  <p class="sl fade-up">O que eu faço</p>
+  <h2 class="st fade-up" style="transition-delay:.08s">Soluções que funcionam no mundo real.</h2>
+  <div class="srv-grid">
+    <div class="srv-card fade-up"><div class="srv-icon">🌐</div><h3>Sites Institucionais</h3><p>Design personalizado, otimizado para SEO e totalmente responsivo.</p><span class="srv-tag">HTML · CSS · React</span></div>
+    <div class="srv-card fade-up" style="transition-delay:.08s"><div class="srv-icon">🚀</div><h3>Landing Pages</h3><p>Alta conversão, CTA otimizado e estrutura estratégica.</p><span class="srv-tag">Next.js · Performance</span></div>
+    <div class="srv-card fade-up" style="transition-delay:.16s"><div class="srv-icon">💬</div><h3>Integração WhatsApp</h3><p>Botões e widgets para converter visitantes em clientes.</p><span class="srv-tag">API · JavaScript</span></div>
+    <div class="srv-card fade-up" style="transition-delay:.24s"><div class="srv-icon">📋</div><h3>Formulários & CRM</h3><p>Integrados com CRM, e-mail marketing e automações.</p><span class="srv-tag">Integração · Automação</span></div>
+    <div class="srv-card fade-up" style="transition-delay:.32s"><div class="srv-icon">📊</div><h3>Marketing & Analytics</h3><p>Meta Pixel, Google Analytics, Tag Manager e rastreamento.</p><span class="srv-tag">GA4 · Meta Pixel</span></div>
+    <div class="srv-card fade-up" style="transition-delay:.4s"><div class="srv-icon">⚡</div><h3>Performance & SEO</h3><p>Sites rápidos com boas práticas de SEO on-page.</p><span class="srv-tag">Lighthouse · Core Web Vitals</span></div>
+  </div>
+</section>
+
+<!-- STACK -->
+<section class="stack" id="stack">
+  <p class="sl fade-up">Tecnologias</p>
+  <h2 class="st fade-up" style="transition-delay:.08s">Ferramentas que domino.</h2>
+  <div class="track-wrap"><div class="track">
+    <div class="pill"><span>⚛️</span>React</div><div class="pill"><span>▲</span>Next.js</div><div class="pill"><span>🎨</span>Tailwind</div><div class="pill"><span>🟨</span>JavaScript</div><div class="pill"><span>🔷</span>TypeScript</div><div class="pill"><span>🌐</span>HTML5</div><div class="pill"><span>🎭</span>CSS3</div><div class="pill"><span>🐙</span>Git</div>
+    <div class="pill"><span>⚛️</span>React</div><div class="pill"><span>▲</span>Next.js</div><div class="pill"><span>🎨</span>Tailwind</div><div class="pill"><span>🟨</span>JavaScript</div><div class="pill"><span>🔷</span>TypeScript</div><div class="pill"><span>🌐</span>HTML5</div><div class="pill"><span>🎭</span>CSS3</div><div class="pill"><span>🐙</span>Git</div>
+  </div></div>
+  <div class="track-wrap" style="margin-top:.9rem"><div class="track track2">
+    <div class="pill"><span>🔥</span>Firebase</div><div class="pill"><span>📊</span>Google Analytics</div><div class="pill"><span>📘</span>Meta Pixel</div><div class="pill"><span>🏷️</span>GTM</div><div class="pill"><span>📬</span>Mailchimp</div><div class="pill"><span>🎯</span>RD Station</div><div class="pill"><span>⚡</span>Vercel</div><div class="pill"><span>🌊</span>Netlify</div>
+    <div class="pill"><span>🔥</span>Firebase</div><div class="pill"><span>📊</span>Google Analytics</div><div class="pill"><span>📘</span>Meta Pixel</div><div class="pill"><span>🏷️</span>GTM</div><div class="pill"><span>📬</span>Mailchimp</div><div class="pill"><span>🎯</span>RD Station</div><div class="pill"><span>⚡</span>Vercel</div><div class="pill"><span>🌊</span>Netlify</div>
+  </div></div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projetos" style="background:var(--black)">
+  <p class="sl fade-up">Projetos</p>
+  <h2 class="st fade-up" style="transition-delay:.08s">Sites reais — navegue agora.</h2>
+  <p class="fade-up" style="color:rgba(245,242,236,.4);margin-top:.6rem;font-size:.88rem;transition-delay:.14s">Clique para abrir qualquer projeto em tela cheia e navegar livremente.</p>
+  <div class="proj-grid">
+
+    <div class="proj-card fade-up">
+      <div class="browser">
+        <div class="browser-bar"><div class="dot" style="background:#ff5f57"></div><div class="dot" style="background:#febc2e"></div><div class="dot" style="background:#28c840"></div><div class="url">clinicasorriso.com.br</div></div>
+        <div class="frame-wrap" onclick="openModal('clinica.html','clinicasorriso.com.br')">
+          <iframe src="clinica.html" scrolling="no" title="Clínica Sorriso"></iframe>
+          <div class="frame-overlay"><div class="open-label">⛶ Abrir em tela cheia</div></div>
+        </div>
+      </div>
+      <div class="proj-info">
+        <p class="proj-cat">Site Institucional</p><h3>Clínica Odontológica</h3>
+        <p>Agendamento online, galeria de tratamentos, depoimentos e WhatsApp.</p>
+        <div class="tags"><span class="tag">Next.js</span><span class="tag">WhatsApp</span><span class="tag">SEO</span></div>
+        <div class="proj-footer"><button class="open-btn" onclick="openModal('clinica.html','clinicasorriso.com.br')">↗ Navegar no site</button></div>
+      </div>
+    </div>
+
+    <div class="proj-card fade-up" style="transition-delay:.1s">
+      <div class="browser">
+        <div class="browser-bar"><div class="dot" style="background:#ff5f57"></div><div class="dot" style="background:#febc2e"></div><div class="dot" style="background:#28c840"></div><div class="url">marketingpro.com.br</div></div>
+        <div class="frame-wrap" onclick="openModal('curso.html','marketingpro.com.br')">
+          <iframe src="curso.html" scrolling="no" title="Marketing Pro"></iframe>
+          <div class="frame-overlay"><div class="open-label">⛶ Abrir em tela cheia</div></div>
+        </div>
+      </div>
+      <div class="proj-info">
+        <p class="proj-cat">Landing Page</p><h3>Curso de Marketing Digital</h3>
+        <p>Vídeo hero, módulos, depoimentos, checkout e pixel integrado.</p>
+        <div class="tags"><span class="tag">React</span><span class="tag">Meta Pixel</span><span class="tag">Hotmart</span></div>
+        <div class="proj-footer"><button class="open-btn" onclick="openModal('curso.html','marketingpro.com.br')">↗ Navegar no site</button></div>
+      </div>
+    </div>
+
+    <div class="proj-card fade-up" style="transition-delay:.2s">
+      <div class="browser">
+        <div class="browser-bar"><div class="dot" style="background:#ff5f57"></div><div class="dot" style="background:#febc2e"></div><div class="dot" style="background:#28c840"></div><div class="url">advocaciaferreirasantos.com</div></div>
+        <div class="frame-wrap" onclick="openModal('advocacia.html','advocaciaferreirasantos.com')">
+          <iframe src="advocacia.html" scrolling="no" title="Advocacia"></iframe>
+          <div class="frame-overlay"><div class="open-label">⛶ Abrir em tela cheia</div></div>
+        </div>
+      </div>
+      <div class="proj-info">
+        <p class="proj-cat">Site Institucional</p><h3>Escritório de Advocacia</h3>
+        <p>Áreas de atuação, equipe, blog jurídico e consulta gratuita.</p>
+        <div class="tags"><span class="tag">HTML/CSS</span><span class="tag">GA4</span><span class="tag">SEO Local</span></div>
+        <div class="proj-footer"><button class="open-btn" onclick="openModal('advocacia.html','advocaciaferreirasantos.com')">↗ Navegar no site</button></div>
+      </div>
+    </div>
+
+    <div class="proj-card fade-up" style="transition-delay:.3s">
+      <div class="browser">
+        <div class="browser-bar"><div class="dot" style="background:#ff5f57"></div><div class="dot" style="background:#febc2e"></div><div class="dot" style="background:#28c840"></div><div class="url">naturalis.shop</div></div>
+        <div class="frame-wrap" onclick="openModal('loja.html','naturalis.shop')">
+          <iframe src="loja.html" scrolling="no" title="Naturalis"></iframe>
+          <div class="frame-overlay"><div class="open-label">⛶ Abrir em tela cheia</div></div>
+        </div>
+      </div>
+      <div class="proj-info">
+        <p class="proj-cat">E-commerce</p><h3>Loja de Produtos Naturais</h3>
+        <p>Catálogo com fotos reais, carrinho e integração WhatsApp.</p>
+        <div class="tags"><span class="tag">Next.js</span><span class="tag">WhatsApp API</span><span class="tag">E-commerce</span></div>
+        <div class="proj-footer"><button class="open-btn" onclick="openModal('loja.html','naturalis.shop')">↗ Navegar no site</button></div>
+      </div>
+    </div>
+
+    <div class="proj-card fade-up" style="transition-delay:.4s">
+      <div class="browser">
+        <div class="browser-bar"><div class="dot" style="background:#ff5f57"></div><div class="dot" style="background:#febc2e"></div><div class="dot" style="background:#28c840"></div><div class="url">premierimoveis.com.br</div></div>
+        <div class="frame-wrap" onclick="openModal('imoveis.html','premierimoveis.com.br')">
+          <iframe src="imoveis.html" scrolling="no" title="Premier Imóveis"></iframe>
+          <div class="frame-overlay"><div class="open-label">⛶ Abrir em tela cheia</div></div>
+        </div>
+      </div>
+      <div class="proj-info">
+        <p class="proj-cat">Landing Page</p><h3>Imobiliária Premier</h3>
+        <p>Busca de imóveis, listagens com fotos reais e formulário de visita.</p>
+        <div class="tags"><span class="tag">React</span><span class="tag">RD Station</span><span class="tag">Google Maps</span></div>
+        <div class="proj-footer"><button class="open-btn" onclick="openModal('imoveis.html','premierimoveis.com.br')">↗ Navegar no site</button></div>
+      </div>
+    </div>
+
+    <div class="proj-card fade-up" style="transition-delay:.5s">
+      <div class="browser">
+        <div class="browser-bar"><div class="dot" style="background:#ff5f57"></div><div class="dot" style="background:#febc2e"></div><div class="dot" style="background:#28c840"></div><div class="url">corpotravel.com.br</div></div>
+        <div class="frame-wrap" onclick="openModal('viagens.html','corpotravel.com.br')">
+          <iframe src="viagens.html" scrolling="no" title="Corpo Travel"></iframe>
+          <div class="frame-overlay"><div class="open-label">⛶ Abrir em tela cheia</div></div>
+        </div>
+      </div>
+      <div class="proj-info">
+        <p class="proj-cat">Site Institucional</p><h3>Agência de Viagens</h3>
+        <p>Destinos com fotos reais, pacotes, cotação e WhatsApp Business.</p>
+        <div class="tags"><span class="tag">Next.js</span><span class="tag">WhatsApp</span><span class="tag">Tailwind</span></div>
+        <div class="proj-footer"><button class="open-btn" onclick="openModal('viagens.html','corpotravel.com.br')">↗ Navegar no site</button></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- MODAL -->
+<div class="modal" id="modal">
+  <div class="modal-bar">
+    <div class="dot" style="background:#ff5f57"></div>
+    <div class="dot" style="background:#febc2e"></div>
+    <div class="dot" style="background:#28c840"></div>
+    <div class="modal-url" id="modal-url"></div>
+    <button class="modal-close" onclick="closeModal()">✕</button>
+  </div>
+  <iframe class="modal-frame" id="modal-frame" src="about:blank" title="Site completo"></iframe>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="sobre">
+  <div class="about-wrap fade-up">
+    <div class="about-img"><span style="position:relative;z-index:1">👨‍💻</span></div>
+    <div class="about-badge">+3<small>anos de<br>experiência</small></div>
+  </div>
+  <div class="fade-up" style="transition-delay:.12s">
+    <p class="sl">Sobre mim</p>
+    <h2 class="st" style="margin-bottom:1.5rem">Código que<br>gera negócio.</h2>
+    <div class="about-text">
+      <p>Sou desenvolvedor web especializado em criar experiências digitais que realmente funcionam para o negócio do cliente. Cada projeto é desenvolvido com foco em conversão.</p>
+      <p>Trabalho com HTML, CSS, JavaScript, React e Next.js para entregar projetos rápidos, bonitos e prontos para ranquear no Google.</p>
+    </div>
+    <div class="about-stats">
+      <div class="a-stat"><strong>50+</strong><span>projetos entregues</span></div>
+      <div class="a-stat"><strong>98%</strong><span>clientes satisfeitos</span></div>
+      <div class="a-stat"><strong>3x</strong><span>mais velocidade média</span></div>
+      <div class="a-stat"><strong>24h</strong><span>suporte pós-entrega</span></div>
+    </div>
+    <a href="#contato" class="btn btn-p">Iniciar projeto →</a>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="processo" style="background:var(--black)">
+  <p class="sl fade-up">Como funciona</p>
+  <h2 class="st fade-up" style="transition-delay:.08s">Do briefing ao ar em dias.</h2>
+  <div class="proc-steps">
+    <div class="proc-step fade-up"><p class="step-n">01 —</p><h3>Briefing</h3><p>Entendo seus objetivos, público-alvo e prazo.</p></div>
+    <div class="proc-step fade-up" style="transition-delay:.08s"><p class="step-n">02 —</p><h3>Proposta</h3><p>Escopo, cronograma e investimento sem surpresas.</p></div>
+    <div class="proc-step fade-up" style="transition-delay:.16s"><p class="step-n">03 —</p><h3>Design</h3><p>Layout alinhado à sua marca antes do código.</p></div>
+    <div class="proc-step fade-up" style="transition-delay:.24s"><p class="step-n">04 —</p><h3>Desenvolvimento</h3><p>Tecnologias modernas, responsivo e rápido.</p></div>
+    <div class="proc-step fade-up" style="transition-delay:.32s"><p class="step-n">05 —</p><h3>Revisão</h3><p>Você revisa e aprovamos juntos antes do lançamento.</p></div>
+    <div class="proc-step fade-up" style="transition-delay:.4s"><p class="step-n">06 —</p><h3>Entrega</h3><p>Publicamos, configuramos domínio e analytics.</p></div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="cta-band fade-up">
+  <h2>Pronto para ter um site que trabalha por você?</h2>
+  <a href="https://wa.me/5561999143348?text=Ol%C3%A1%20Pablo!%20Vim%20pelo%20portf%C3%B3lio%20e%20quero%20um%20or%C3%A7amento." class="btn-dark" target="_blank">💬 Chamar no WhatsApp</a>
+</div>
+
+<!-- CONTACT -->
+<section class="contact" id="contato">
+  <div class="contact-inner">
+    <div class="fade-up">
+      <p class="sl">Contato</p>
+      <h2>Vamos conversar sobre seu projeto.</h2>
+      <p>Respondo em até 2 horas em horário comercial.</p>
+      <div class="c-links">
+        <a href="https://wa.me/5561999143348" class="c-link" target="_blank"><div class="c-icon">💬</div><span>+55 (61) 99914-3348</span></a>
+        <a href="mailto:pablo11012002@hotmail.com" class="c-link"><div class="c-icon">✉️</div><span>pablo11012002@hotmail.com</span></a>
+      </div>
+    </div>
+    <form class="c-form fade-up" style="transition-delay:.12s" id="cform">
+      <div class="f-field"><label>Nome</label><input type="text" placeholder="João Silva" required></div>
+      <div class="f-field"><label>E-mail</label><input type="email" placeholder="joao@empresa.com" required></div>
+      <div class="f-field"><label>Tipo de projeto</label><select><option value="">Selecione...</option><option>Site Institucional</option><option>Landing Page</option><option>E-commerce</option><option>Redesign</option><option>Outro</option></select></div>
+      <div class="f-field"><label>Mensagem</label><textarea placeholder="Conte sobre seu projeto..." required></textarea></div>
+      <div style="display:flex;justify-content:flex-end"><button type="submit" class="btn btn-p">Enviar mensagem →</button></div>
+      <p id="ok" style="display:none;color:#c8f057;font-size:.85rem;text-align:center;margin-top:.4rem">✅ Mensagem enviada! Retorno em breve.</p>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <a href="#" style="font-family:'Syne',sans-serif;font-weight:800;font-size:1rem;color:var(--accent);text-decoration:none">⟨pablo/⟩</a>
+  <p>© 2025 Pablo Dev · Brasília, DF</p>
+  <p style="font-size:.72rem;color:rgba(245,242,236,.15)">Feito com ♥ e Next.js</p>
+</footer>
+
+<a href="https://wa.me/5561999143348?text=Ol%C3%A1%20Pablo!%20Vim%20pelo%20portf%C3%B3lio%20e%20quero%20um%20or%C3%A7amento." class="wa" target="_blank" aria-label="WhatsApp">💬</a>
+
+<script>
+// Scroll animations
+const obs = new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('visible')}),{threshold:.1});
+document.querySelectorAll('.fade-up').forEach(el=>obs.observe(el));
+
+// Mobile menu
+document.getElementById('ham').addEventListener('click',()=>document.getElementById('mob').classList.toggle('open'));
+document.querySelectorAll('.mob-link').forEach(l=>l.addEventListener('click',()=>document.getElementById('mob').classList.remove('open')));
+
+// Modal
+function openModal(src,url){
+  document.getElementById('modal-frame').src=src;
+  document.getElementById('modal-url').textContent=url;
+  document.getElementById('modal').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeModal(){
+  document.getElementById('modal').classList.remove('open');
+  document.getElementById('modal-frame').src='about:blank';
+  document.body.style.overflow='';
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+
+// Form
+document.getElementById('cform').addEventListener('submit',function(e){
+  e.preventDefault();
+  const btn=this.querySelector('button[type=submit]');
+  btn.textContent='Enviando...';btn.disabled=true;
+  setTimeout(()=>{document.getElementById('ok').style.display='block';btn.textContent='Enviado ✓';this.reset();},1000);
+});
+</script>
+</body>
+</html>
